@@ -183,10 +183,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.-->
             <groupId>com.neatlogic</groupId>
             <artifactId>neatlogic-deploy</artifactId>
         </dependency>
-        <!--<dependency>
+        <dependency>
             <groupId>com.neatlogic</groupId>
             <artifactId>neatlogic-rdm</artifactId>
-        </dependency>-->
+        </dependency>
 <!--        <dependency>-->
 <!--            <groupId>com.neatlogic</groupId>-->
 <!--            <artifactId>neatlogic-lsbank</artifactId>-->
@@ -196,10 +196,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.-->
 <!--            <groupId>com.neatlogic</groupId>-->
 <!--            <artifactId>neatlogic-deploy</artifactId>-->
 <!--        </dependency>-->
-<!--        <dependency>
+        <dependency>
             <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-pascbank</artifactId>
+            <artifactId>neatlogic-fdbank</artifactId>
             <version>0.4.0.0-SNAPSHOT</version>
-        </dependency>-->
+        </dependency>
     </dependencies>
 </project>
