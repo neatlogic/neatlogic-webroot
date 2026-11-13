@@ -31,54 +31,22 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.-->
         <profile>
             <id>commercial</id>
             <dependencies>
-<!--                <dependency>-->
-<!--                    <groupId>com.neatlogic</groupId>-->
-<!--                    <artifactId>neatlogic-apm-base</artifactId>-->
-<!--                </dependency>-->
-<!--                <dependency>-->
-<!--                    <groupId>com.neatlogic</groupId>-->
-<!--                    <artifactId>neatlogic-apm</artifactId>-->
-<!--                </dependency>-->
                 <dependency>
                     <groupId>com.neatlogic</groupId>
                     <artifactId>neatlogic-ai</artifactId>
                 </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-ai-base</artifactId>
-                </dependency>
 <!--                <dependency>-->
 <!--                    <groupId>com.neatlogic</groupId>-->
-<!--                    <artifactId>neatlogic-knowledge-commercial</artifactId>-->
-<!--                </dependency>-->
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-monitor</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-monitor-base</artifactId>
-                </dependency>
-<!--                <dependency>-->
-<!--                    <groupId>com.neatlogic</groupId>-->
-<!--                    <artifactId>neatlogic-fileservice-base</artifactId>-->
+<!--                    <artifactId>neatlogic-monitor</artifactId>-->
 <!--                </dependency>-->
 <!--                <dependency>-->
 <!--                    <groupId>com.neatlogic</groupId>-->
-<!--                    <artifactId>neatlogic-fileservice</artifactId>-->
+<!--                    <artifactId>neatlogic-monitor-base</artifactId>-->
 <!--                </dependency>-->
 <!--                <dependency>-->
 <!--                    <groupId>com.neatlogic</groupId>-->
-<!--                    <artifactId>neatlogic-dr</artifactId>-->
+<!--                    <artifactId>neatlogic-inspect-commercial</artifactId>-->
 <!--                </dependency>-->
-<!--                <dependency>-->
-<!--                    <groupId>com.neatlogic</groupId>-->
-<!--                    <artifactId>neatlogic-dr-base</artifactId>-->
-<!--                </dependency>-->
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-inspect-commercial</artifactId>
-                </dependency>
                 <dependency>
                     <groupId>com.neatlogic</groupId>
                     <artifactId>neatlogic-autoexec-commercial</artifactId>
@@ -93,12 +61,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.-->
                 </dependency>
 <!--                <dependency>-->
 <!--                    <groupId>com.neatlogic</groupId>-->
-<!--                    <artifactId>neatlogic-document-online-commercial</artifactId>-->
+<!--                    <artifactId>neatlogic-fileservice</artifactId>-->
 <!--                </dependency>-->
-<!--                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-master</artifactId>
-                </dependency>-->
 
                 <dependency>
                     <groupId>com.neatlogic</groupId>
@@ -106,8 +70,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.-->
                 </dependency>
                 <dependency>
                     <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-informant</artifactId>
+                    <artifactId>neatlogic-deploy-commercial</artifactId>
                 </dependency>
+                <dependency>
+                    <groupId>com.neatlogic</groupId>
+                    <artifactId>neatlogic-knowledge-commercial</artifactId>
+                </dependency>
+<!--                <dependency>-->
+<!--                    <groupId>com.neatlogic</groupId>-->
+<!--                    <artifactId>neatlogic-informant</artifactId>-->
+<!--                </dependency>-->
             </dependencies>
         </profile>
     </profiles>
@@ -151,10 +123,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.-->
              <groupId>com.neatlogic</groupId>
              <artifactId>neatlogic-change</artifactId>
          </dependency>-->
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-report</artifactId>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.neatlogic</groupId>-->
+<!--            <artifactId>neatlogic-report</artifactId>-->
+<!--        </dependency>-->
         <!--  <dependency>
               <groupId>com.neatlogic</groupId>
               <artifactId>neatlogic-event</artifactId>
@@ -175,18 +147,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.-->
             <groupId>com.neatlogic</groupId>
             <artifactId>neatlogic-tagent</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-inspect</artifactId>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.neatlogic</groupId>-->
+<!--            <artifactId>neatlogic-inspect</artifactId>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>com.neatlogic</groupId>
             <artifactId>neatlogic-deploy</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-rdm</artifactId>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.neatlogic</groupId>-->
+<!--            <artifactId>neatlogic-rdm</artifactId>-->
+<!--        </dependency>-->
 <!--        <dependency>-->
 <!--            <groupId>com.neatlogic</groupId>-->
 <!--            <artifactId>neatlogic-lsbank</artifactId>-->
@@ -196,10 +168,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.-->
 <!--            <groupId>com.neatlogic</groupId>-->
 <!--            <artifactId>neatlogic-deploy</artifactId>-->
 <!--        </dependency>-->
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-fdbank</artifactId>
-            <version>0.4.0.0-SNAPSHOT</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.neatlogic</groupId>-->
+<!--            <artifactId>neatlogic-fdbank</artifactId>-->
+<!--            <version>0.4.0.0-SNAPSHOT</version>-->
+<!--        </dependency>-->
     </dependencies>
 </project>
