@@ -1,0 +1,12 @@
+{
+  "content": [
+    {
+      "type": "功能优化",
+      "detail": [
+        {
+          "msg": "修复 Webroot 拆分后 IDEA 启动 Tomcat 时无法读取 serverid.conf 等本地配置的问题。Maven 生成 WAR 时排除本地配置文件。"
+        }
+      ]
+    }
+  ]
+}
