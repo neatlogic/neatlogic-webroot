@@ -1,0 +1,12 @@
+{
+  "content": [
+    {
+      "type": "功能优化",
+      "detail": [
+        {
+          "msg": "neatlogic-webroot 新增 Maven 聚合构建入口 pom-build.xml，支持在客户分支中维护参与构建的源码模块清单。原有 pom.xml 继续负责生成 WAR 包。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.neatlogic</groupId>
+    <artifactId>neatlogic-build-root</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>../neatlogic-parent</module>
+        <module>../neatlogic-framework</module>
+        <module>../neatlogic-alert-plugin-base</module>
+        <module>../neatlogic-alert-base</module>
+        <module>../neatlogic-rdm-base</module>
+        <module>../neatlogic-report-base</module>
+        <module>../neatlogic-cmdb-base</module>
+        <module>../neatlogic-tagent-base</module>
+        <module>../neatlogic-autoexec-base</module>
+        <module>../neatlogic-inspect-base</module>
+        <module>../neatlogic-deploy-base</module>
+        <module>../neatlogic-dashboard-base</module>
+        <module>../neatlogic-knowledge-base</module>
+        <module>../neatlogic-itsm-base</module>
+        <module>../neatlogic-event-base</module>
+        <module>../neatlogic-change-base</module>
+        <module>../neatlogic-autoexec</module>
+        <module>../neatlogic-change</module>
+        <module>../neatlogic-cmdb</module>
+        <module>../neatlogic-dashboard</module>
+        <module>../neatlogic-deploy</module>
+        <module>../neatlogic-event</module>
+        <module>../neatlogic-inspect</module>
+        <module>../neatlogic-itsm</module>
+        <module>../neatlogic-knowledge</module>
+        <module>../neatlogic-rdm</module>
+        <module>../neatlogic-report</module>
+        <module>../neatlogic-tagent</module>
+        <module>../neatlogic-tenant</module>
+        <module>../neatlogic-alert</module>
+        <module>.</module>
+        <module>../neatlogic-springboot</module>
+    </modules>
+
+    <build>
+        <!-- 聚合工程和 WAR 工程共用目录，隔离清理范围，避免 clean 删除已生成的 WAR。 -->
+        <directory>${project.basedir}/target/aggregate</directory>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>develop</id>
+            <modules>
+                <module>../neatlogic-modules-dev</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>release</id>
+            <modules>
+                <module>../neatlogic-modules-release</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>commercial</id>
+            <modules>
+                <module>../neatlogic-framework-commercial</module>
+                <module>../neatlogic-master</module>
+                <module>../neatlogic-pbc</module>
+                <module>../neatlogic-codehub-base</module>
+                <module>../neatlogic-ai-base</module>
+                <module>../neatlogic-codehub</module>
+                <module>../neatlogic-rdm-commercial</module>
+                <module>../neatlogic-cmdb-commercial</module>
+                <module>../neatlogic-cmdb-transfer</module>
+                <module>../neatlogic-dr</module>
+                <module>../neatlogic-dr-base</module>
+                <module>../neatlogic-diagram</module>
+                <module>../neatlogic-itsm-commercial</module>
+                <module>../neatlogic-tenant-commercial</module>
+                <module>../neatlogic-autoexec-commercial</module>
+                <module>../neatlogic-knowledge-commercial</module>
+                <module>../neatlogic-inspect-commercial</module>
+                <module>../neatlogic-deploy-commercial</module>
+                <module>../neatlogic-alert-commercial</module>
+                <module>../neatlogic-database</module>
+                <module>../neatlogic-ai</module>
+                <module>../neatlogic-informant</module>
+                <module>../neatlogic-informant-base</module>
+                <module>../neatlogic-fileservice-base</module>
+                <module>../neatlogic-fileservice</module>
+                <module>../neatlogic-monitor-base</module>
+                <module>../neatlogic-monitor</module>
+                <module>../neatlogic-resourcepool</module>
+                <module>../neatlogic-oncall</module>
+            </modules>
+        </profile>
+
+
+    </profiles>
+
+</project>
