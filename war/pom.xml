@@ -20,38 +20,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.-->
         <groupId>com.neatlogic</groupId>
         <artifactId>neatlogic-parent</artifactId>
         <version>${revision}</version>
-        <relativePath>../../neatlogic-parent/pom.xml</relativePath>
+        <relativePath>../../neatlogic-parent</relativePath>
     </parent>
     <artifactId>neatlogic-webroot-war</artifactId>
     <packaging>war</packaging>
     <version>4.0.0</version>
-    <properties>
-        <!-- 与下方 IDEA 资源清单保持一致，防止增量打包带入本地配置。 -->
-        <local.config.excludes>WEB-INF/classes/config.properties,WEB-INF/classes/logback.xml,WEB-INF/classes/serverid.conf,WEB-INF/classes/servergroup.conf</local.config.excludes>
-    </properties>
     <profiles>
-        <profile>
-            <id>idea-tomcat</id>
-            <activation>
-                <property>
-                    <name>idea.maven.embedder.version</name>
-                </property>
-            </activation>
-            <build>
-                <resources>
-                    <!-- 由 IDEA 导入为 WAR 模块资源，部署时直接放在 WEB-INF/classes 下。 -->
-                    <resource>
-                        <directory>${project.basedir}/../config</directory>
-                        <includes>
-                            <include>config.properties</include>
-                            <include>logback.xml</include>
-                            <include>serverid.conf</include>
-                            <include>servergroup.conf</include>
-                        </includes>
-                    </resource>
-                </resources>
-            </build>
-        </profile>
         <profile>
             <id>commercial</id>
             <dependencies>
@@ -175,43 +149,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.-->
         </profile>
     </profiles>
     <build>
-        <!-- 保留原有 WAR 输出位置和仓库根目录下的资源布局。 -->
-        <directory>${project.basedir}/../target</directory>
+        <directory>../target</directory>
         <finalName>neatlogic</finalName>
-        <resources>
-            <resource>
-                <directory>${project.basedir}/../src/main/resources</directory>
-                <includes>
-                    <include>neatlogic/**</include>
-                </includes>
-                <excludes>
-                    <exclude>**/.DS_Store</exclude>
-                </excludes>
-            </resource>
-        </resources>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.2.2</version>
                 <configuration>
-                    <warSourceDirectory>${project.basedir}/../src/main/webapp</warSourceDirectory>
+                    <warSourceDirectory>../src/main/webapp</warSourceDirectory>
                 </configuration>
-                <!-- 仅在生成 WAR 文件时排除本地配置，避免 IDEA 的 exploded 部署也被过滤。 -->
-                <executions>
-                    <execution>
-                        <id>default-war</id>
-                        <configuration>
-                            <packagingExcludes>${local.config.excludes}</packagingExcludes>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>default-cli</id>
-                        <configuration>
-                            <packagingExcludes>${local.config.excludes}</packagingExcludes>
-                        </configuration>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>
