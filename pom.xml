@@ -94,6 +94,8 @@
                 <module>../neatlogic-monitor</module>
                 <module>../neatlogic-resourcepool</module>
                 <module>../neatlogic-oncall</module>
+                <module>../neatlogic-kubernetes</module>
+                <module>../neatlogic-kubernetes-base</module>
             </modules>
         </profile>
     </profiles>
