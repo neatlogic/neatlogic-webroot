@@ -42,7 +42,6 @@
         <module>../neatlogic-tenant</module>
         <module>../neatlogic-alert</module>
         <module>.</module>
-        <module>../neatlogic-springboot</module>
     </modules>
 
     <build>
