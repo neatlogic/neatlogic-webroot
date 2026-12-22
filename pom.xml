@@ -1,224 +1,101 @@
-<!--Copyright (C) $today.year  深圳极向量科技有限公司 All Rights Reserved.
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU Affero General Public License for more details.
-
-You should have received a copy of the GNU Affero General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.-->
-
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <parent>
-        <groupId>com.neatlogic</groupId>
-        <artifactId>neatlogic-parent</artifactId>
-        <version>${revision}</version>
-        <relativePath>../neatlogic-parent</relativePath>
-    </parent>
+
+    <groupId>com.neatlogic</groupId>
     <artifactId>neatlogic-webroot</artifactId>
-    <packaging>war</packaging>
-    <version>4.0.0</version>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>../neatlogic-parent</module>
+        <module>../neatlogic-framework</module>
+        <module>../neatlogic-alert-plugin-base</module>
+        <module>../neatlogic-alert-base</module>
+        <module>../neatlogic-rdm-base</module>
+        <module>../neatlogic-report-base</module>
+        <module>../neatlogic-cmdb-base</module>
+        <module>../neatlogic-tagent-base</module>
+        <module>../neatlogic-autoexec-base</module>
+        <module>../neatlogic-inspect-base</module>
+        <module>../neatlogic-deploy-base</module>
+        <module>../neatlogic-dashboard-base</module>
+        <module>../neatlogic-knowledge-base</module>
+        <module>../neatlogic-itsm-base</module>
+        <module>../neatlogic-event-base</module>
+        <module>../neatlogic-change-base</module>
+        <module>../neatlogic-autoexec</module>
+        <module>../neatlogic-change</module>
+        <module>../neatlogic-cmdb</module>
+        <module>../neatlogic-dashboard</module>
+        <module>../neatlogic-deploy</module>
+        <module>../neatlogic-event</module>
+        <module>../neatlogic-inspect</module>
+        <module>../neatlogic-itsm</module>
+        <module>../neatlogic-knowledge</module>
+        <module>../neatlogic-rdm</module>
+        <module>../neatlogic-report</module>
+        <module>../neatlogic-tagent</module>
+        <module>../neatlogic-tenant</module>
+        <module>../neatlogic-alert</module>
+        <module>war</module>
+    </modules>
+
+    <build>
+        <!-- 聚合工程最后执行 clean 时，只清理自身目录，保留 WAR 子模块的构建产物。 -->
+        <directory>${project.basedir}/target/reactor</directory>
+    </build>
+
     <profiles>
         <profile>
+            <id>develop</id>
+            <modules>
+                <module>../neatlogic-modules-dev</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>release</id>
+            <modules>
+                <module>../neatlogic-modules-release</module>
+            </modules>
+        </profile>
+        <profile>
             <id>commercial</id>
-            <dependencies>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-framework-commercial</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-codehub</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-codehub-base</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-rdm-commercial</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-cmdb-commercial</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-cmdb-transfer</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-alert-commercial</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-dr</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-dr-base</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-diagram</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-pbc</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-itsm-commercial</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-tenant-commercial</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-autoexec-commercial</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-deploy-commercial</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-database</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-informant</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-informant-base</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-ai</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-ai-base</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-master</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-monitor</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-monitor-base</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-inspect-commercial</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-resourcepool</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-knowledge-commercial</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-fileservice-base</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-fileservice</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>com.neatlogic</groupId>
-                    <artifactId>neatlogic-oncall</artifactId>
-                </dependency>
-            </dependencies>
+            <modules>
+                <module>../neatlogic-framework-commercial</module>
+                <module>../neatlogic-master</module>
+                <module>../neatlogic-pbc</module>
+                <module>../neatlogic-codehub-base</module>
+                <module>../neatlogic-ai-base</module>
+                <module>../neatlogic-codehub</module>
+                <module>../neatlogic-rdm-commercial</module>
+                <module>../neatlogic-cmdb-commercial</module>
+                <module>../neatlogic-cmdb-transfer</module>
+                <module>../neatlogic-dr</module>
+                <module>../neatlogic-dr-base</module>
+                <module>../neatlogic-diagram</module>
+                <module>../neatlogic-itsm-commercial</module>
+                <module>../neatlogic-tenant-commercial</module>
+                <module>../neatlogic-autoexec-commercial</module>
+                <module>../neatlogic-knowledge-commercial</module>
+                <module>../neatlogic-inspect-commercial</module>
+                <module>../neatlogic-deploy-commercial</module>
+                <module>../neatlogic-alert-commercial</module>
+                <module>../neatlogic-database</module>
+                <module>../neatlogic-ai</module>
+                <module>../neatlogic-informant</module>
+                <module>../neatlogic-informant-base</module>
+                <module>../neatlogic-fileservice-base</module>
+                <module>../neatlogic-fileservice</module>
+                <module>../neatlogic-monitor-base</module>
+                <module>../neatlogic-monitor</module>
+                <module>../neatlogic-resourcepool</module>
+                <module>../neatlogic-oncall</module>
+            </modules>
         </profile>
     </profiles>
-    <build>
-        <finalName>neatlogic</finalName>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-war-plugin</artifactId>
-                <version>3.2.2</version>
-            </plugin>
-        </plugins>
-    </build>
-    <dependencies>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-framework</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-tenant</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-dashboard</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-itsm</artifactId>
-        </dependency>
 
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-change</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-report</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-event</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-knowledge</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-autoexec</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-cmdb</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-tagent</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-inspect</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-deploy</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-rdm</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.neatlogic</groupId>
-            <artifactId>neatlogic-alert</artifactId>
-        </dependency>
-    </dependencies>
 </project>
